@@ -1,0 +1,25 @@
+{
+  "refer": "<refer>",
+  "author": "<author>",
+  "message": "<message>",
+  "team": "platform",
+  "app": "lms",
+  "items": [
+    {
+      "component": "http",
+      "env": "<env>",
+      "cluster": "all",
+      "kind": "deployment",
+      "version": "default",
+      "image": "<image>"
+    },
+    {
+        "component": "asynq",
+        "env": "<env>",
+        "cluster": "all",
+        "kind": "deployment",
+        "version": "default",
+        "image": "<image>"
+    }
+  ]
+}

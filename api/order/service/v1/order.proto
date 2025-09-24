@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package bootup.order.v1;
+
+option go_package = "api/order/service/v1;v1";
+
+import "google/api/annotations.proto";
+
+service OrderService {
+  rpc GetOrderNumber(GetOrderNumberRequest) returns (GetOrderNumberResponse);
+}
+
+service VoucherApi {
+  rpc CreateVoucher(CreateVoucherRequest) returns (CreateVoucherResponse) {
+    option (google.api.http) = {
+      post : "/v1/voucher"
+      body : "*"
+    };
+  };
+  rpc GetVoucher(GetVoucherRequest) returns (GetVoucherResponse) {
+    option (google.api.http) = {
+      get : "/v1/voucher/{id}"
+    };
+  };
+}
+
+message CreateVoucherRequest {
+  uint64 user_id = 1;
+  int64 amount = 2;
+}
+message CreateVoucherResponse { string voucher_id = 1; }
+
+message GetVoucherRequest { string voucher_id = 1; }
+message GetVoucherResponse { Voucher voucher = 1; }
+
+message Voucher {
+  string voucher_id = 1;
+  int64 amount = 2;
+  VoucherStatus.Enum status = 3;
+  int64 valid_time = 4;
+  int64 expired_at = 5;
+  int64 consume_at = 6;
+}
+
+message GetOrderNumberRequest { uint64 user_id = 1; }
+
+message GetOrderNumberResponse { repeated OrderNumber orders = 1; }
+
+message OrderNumber {
+  string order_number = 1;
+  int64 amount = 2;
+}
+
+message VoucherStatus {
+  enum Enum {
+    INVALID = 0;   // 不可用
+    AVAILABLE = 1; // 可用
+    USED = 2;      // 已使用
+    EXPIRED = 3;   // 已过期
+    USING = 4;     // 正在使用中-已生成订单未支付
+  }
+}

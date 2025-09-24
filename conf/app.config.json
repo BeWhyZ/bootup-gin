@@ -1,0 +1,57 @@
+{
+    "mode": "local",
+    "sha_key": "your-secret-key-here",
+    "tracing": {
+        "sample_rate": 1
+    },
+    "mysql": {
+        "dsn": "root:root@tcp(localhost:3306)/bootup?loc=Local&charset=utf8mb4"
+    },
+    "grpc_addr": ":51780",
+    "http": {
+        "timeout": 10,
+        "shutdown_timeout_millisecond": 10,
+        "addr": ":8080",
+        "allow_origins_domains": [],
+        "allow_methods": [],
+        "allow_headers": [],
+        "domain": "https://example.com"
+    },
+    "redis": {
+        "addr": "redis://127.0.0.1:6379/1",
+        "dial_timeout": 100,
+        "read_timeout": 100,
+        "write_timeout": 100,
+        "expire": 0
+    },
+    "one_api": {
+        "base_host": "https://api.example.com/v1",
+        "access_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "oss": {
+        "endpoint": "oss-region.example.com",
+        "access_key_id": "xxxxxxxxxxxxxxxxxxxx",
+        "access_key_secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "bucket_name": "example-bucket",
+        "region": "oss-cn-shanghai",
+        "tag": "production",
+        "content_base_dir": "content"
+    },
+    "cron_tasks_schedule": {
+        "user_daily_task": "* * * * *"
+    },
+    "services": {
+        "pay": {
+            "host": "127.0.0.1:50066"
+        },
+        "subscription": {
+            "host": "127.0.0.1:50031"
+        },
+        "auth_service": {
+            "host": "127.0.0.1:50063"
+        },
+        "user_service": {
+            "host": "127.0.0.1:50060"
+        }
+    }
+}

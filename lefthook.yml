@@ -1,0 +1,7 @@
+pre-push:
+  parallel: true
+  jobs:
+    - name: "unit tests"
+      run: make ci-test
+    - name: "go vet lint"
+      run: go vet ./...
